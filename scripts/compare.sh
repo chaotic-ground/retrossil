@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Runs every lowering fixture with two Amber compilers and compares what they print:
-# the fixture itself with NEW, and its lowered form with OLD.
-# usage: scripts/compare.sh NEW_AMBER OLD_AMBER TARGET
+# Usage: scripts/compare.sh NEW_AMBER OLD_AMBER TARGET
+# Runs each fixture with NEW and its lowered form with OLD, and requires the same output.
 set -euo pipefail
 
 new=$1 old=$2 target=$3
