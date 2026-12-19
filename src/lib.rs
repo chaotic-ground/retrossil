@@ -53,10 +53,8 @@ struct Lowerer<'a> {
     temp_count: usize,
 }
 
-/// Lowers `source` to Amber that the `target` compiler accepts.
-///
-/// Every construct the target lacks is either rewritten or reported; nothing is passed through
-/// silently. All errors are returned together.
+/// Lowers `source` to Amber that the `target` compiler accepts. Every construct the target
+/// lacks is rewritten or reported, and all errors are returned together.
 pub fn lower(source: &str, target: Target) -> Result<String, Vec<Error>> {
     let Target::V0_5 = target;
     let mut parser = Parser::new();

@@ -53,14 +53,15 @@ jobs:
       - uses: lens0021/setup-amber@8d238a8b042c54dc73f555fa5f25948311f5a126  # v2.3.0
         with:
           amber-version: ${{ steps.version.outputs.amber }}
-      # Moved aside, not copied: setup-amber skips the download while an amber is installed.
       - run: |
           mkdir -p "$RUNNER_TEMP/new"
-          sudo mv "$(command -v amber)" "$RUNNER_TEMP/new/amber"
+          cp "$(command -v amber)" "$RUNNER_TEMP/new/amber"
 
+      # Its own cache path: setup-amber reuses any binary already in the cache path.
       - uses: lens0021/setup-amber@8d238a8b042c54dc73f555fa5f25948311f5a126  # v2.3.0
         with:
           amber-version: ${{ matrix.amber }}
+          cache-path: ${{ runner.temp }}/amber-target
 
       - env:
           TARGET: ${{ matrix.target }}
