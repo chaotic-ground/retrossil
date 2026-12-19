@@ -53,9 +53,10 @@ jobs:
       - uses: lens0021/setup-amber@8d238a8b042c54dc73f555fa5f25948311f5a126  # v2.3.0
         with:
           amber-version: ${{ steps.version.outputs.amber }}
+      # Moved aside, not copied: setup-amber skips the download while an amber is installed.
       - run: |
           mkdir -p "$RUNNER_TEMP/new"
-          cp "$(command -v amber)" "$RUNNER_TEMP/new/amber"
+          sudo mv "$(command -v amber)" "$RUNNER_TEMP/new/amber"
 
       - uses: lens0021/setup-amber@8d238a8b042c54dc73f555fa5f25948311f5a126  # v2.3.0
         with:

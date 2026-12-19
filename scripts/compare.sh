@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+
 # Usage: scripts/compare.sh NEW_AMBER OLD_AMBER TARGET
 # Runs each fixture with NEW and its lowered form with OLD, and requires the same output.
 set -euo pipefail
