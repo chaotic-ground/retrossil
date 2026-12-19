@@ -47,9 +47,11 @@ resource "github_repository_ruleset" "default" {
       dynamic "required_check" {
         for_each = [
           "actionlint",
+          "amber (0.5, 0.5.1-alpha)",
           "no-long-comments",
           "repository-only",
           "rumdl",
+          "rust",
           "semantic-pull-request",
           "taplo",
           "typos",
