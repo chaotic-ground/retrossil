@@ -14,20 +14,8 @@ Under construction. Only Amber 0.5 is a target so far.
 cargo run -- --target 0.5 script.ab > script.0.5.ab
 ```
 
-Only the features marked below are handled so far; anything else is passed through unchanged.
-
-## Status
-
-| Amber 0.6 feature | Lowered to 0.5 |
-| --- | --- |
-| Array destructuring, `let [a, b] = value` | Not yet |
-| `status()` | Not yet |
-| Union types, `Int \| Text` | Not yet |
-| Public variables, `pub const` | Not yet |
-| `let xs = []` with an inferred type | Not yet |
-| New builtins such as `touch` | Not yet |
-| `nameof(function)` | Not yet |
-| Standard library functions added after 0.5 | Not yet |
+Features not lowered yet are passed through unchanged. Each one is tracked in an
+[issue](https://github.com/chaotic-ground/retrossil/issues).
 
 ## License
 
