@@ -5,6 +5,11 @@
 set -euo pipefail
 
 new=$1 old=$2 target=$3
+echo "Comparing $("$new" --version) with $("$old" --version)"
+if [ "$("$new" --version)" = "$("$old" --version)" ]; then
+  echo "::error::both compilers are the same version"
+  exit 1
+fi
 status=0
 for source in tests/lowering/*.ab; do
   case "$source" in *.*.ab) continue ;; esac
