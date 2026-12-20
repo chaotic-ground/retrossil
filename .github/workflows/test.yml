@@ -62,4 +62,6 @@ jobs:
 
       - env:
           TARGET: ${{ matrix.target }}
-        run: scripts/compare.sh "$RUNNER_TEMP/new/amber" "$(command -v amber)" "$TARGET"
+        run: |
+          "$RUNNER_TEMP/new/amber" run scripts/compare.ab \
+            "$RUNNER_TEMP/new/amber" "$(command -v amber)" "$TARGET"
