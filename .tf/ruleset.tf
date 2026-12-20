@@ -1,4 +1,8 @@
-# No import: the repository has no ruleset yet, so the first apply creates it.
+import {
+  id = "retrossil:30011083"
+  to = github_repository_ruleset.default
+}
+
 resource "github_repository_ruleset" "default" {
   name        = "default"
   repository  = github_repository.this.name
@@ -47,9 +51,11 @@ resource "github_repository_ruleset" "default" {
       dynamic "required_check" {
         for_each = [
           "actionlint",
+          "amber (0.5, 0.5.1-alpha)",
           "no-long-comments",
           "repository-only",
           "rumdl",
+          "rust",
           "semantic-pull-request",
           "taplo",
           "typos",
