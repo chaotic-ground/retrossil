@@ -34,10 +34,13 @@ main(args) {
         exit(1)
     }
     let failed_count = 0
-    for source in file_glob("tests/lowering/*.ab") {
+    for source in file_glob("tests/lowering/*/*.ab") {
+        const parts = split(source, "/")
+        const name = parts[len(parts) - 1]
         // Skip lowered snapshots such as hello.0.5.ab.
-        if len(split(source, ".")) != 2: continue
-        const lowered = replace(source, ".ab", ".{target}.ab")
+        if len(split(name, ".")) != 2: continue
+        const snapshot = replace(name, ".ab", ".{target}.ab")
+        const lowered = replace(source, "/{name}", "/{snapshot}")
         const expected = run(new, source)
         const actual = run(old, lowered)
         if expected == actual {

@@ -19,8 +19,8 @@ Features not lowered yet are passed through unchanged. Each one is tracked in an
 
 ## Development
 
-`cargo test` checks each `tests/lowering/<name>.ab` against its lowered snapshot
-`<name>.0.5.ab`. CI also runs both with the matching Amber compilers through
+`cargo test` checks each `tests/lowering/<version>/<name>.ab`, written for Amber `<version>`,
+against its lowered snapshot `<name>.0.5.ab`. CI also runs both with the matching Amber compilers through
 [`scripts/compare.ab`](scripts/compare.ab), an Amber script, and requires the same output.
 
 ## License
