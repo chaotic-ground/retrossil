@@ -1,5 +1,9 @@
 # retrossil
 
+> [!IMPORTANT]
+> retrossil has moved to [chaotic-ground/abway](https://github.com/chaotic-ground/abway) and is
+> developed there under the name abway. This repository stays as it was at v0.1.0.
+
 Run newer [Amber](https://amber-lang.com) code on older Amber compilers.
 
 retrossil does for Amber what Babel and core-js do for JavaScript.
